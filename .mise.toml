@@ -1,0 +1,57 @@
+# mise configuration for Terraform Tutorial Project
+# https://mise.jdx.dev/
+
+[tools]
+# Python for Checkov
+python = "3.11"
+
+# Terraform
+terraform = "1.9"
+
+[env]
+# Python環境変数
+PYTHONUNBUFFERED = "1"
+
+# Checkovの設定
+CHECKOV_COMPACT = "1"
+
+[tasks.install-checkov]
+description = "Install Checkov for Terraform security scanning"
+run = "pip install checkov"
+
+[tasks.checkov]
+description = "Run Checkov security scan on all Terraform files"
+run = "checkov -d . --framework terraform --quiet --compact"
+
+[tasks.checkov-chapter01]
+description = "Run Checkov on Chapter 01"
+run = "checkov -d chapter01 --framework terraform --compact"
+
+[tasks.checkov-chapter02]
+description = "Run Checkov on Chapter 02"
+run = "checkov -d chapter02 --framework terraform --compact"
+
+[tasks.checkov-chapter03]
+description = "Run Checkov on Chapter 03"
+run = "checkov -d chapter03 --framework terraform --compact"
+
+[tasks.checkov-chapter04]
+description = "Run Checkov on Chapter 04"
+run = "checkov -d chapter04 --framework terraform --compact"
+
+[tasks.checkov-chapter05]
+description = "Run Checkov on Chapter 05"
+run = "checkov -d chapter05 --framework terraform --compact"
+
+[tasks.validate-all]
+description = "Run Terraform validate on all chapters"
+run = """
+for dir in chapter01 chapter02 chapter03 chapter04 chapter05/environments/development; do
+  echo "Validating $dir..."
+  cd $dir && terraform init -backend=false > /dev/null 2>&1 && terraform validate && cd - > /dev/null
+done
+"""
+
+[tasks.format-all]
+description = "Run Terraform fmt on all chapters"
+run = "terraform fmt -recursive ."

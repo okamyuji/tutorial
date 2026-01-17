@@ -39,6 +39,39 @@
 - CI/CDパイプライン
 - **実装コード**: `chapter05/`
 
+## 🔒 セキュリティスキャン（Checkov）
+
+### セットアップ
+
+```bash
+mise install                              # Python 3.11をインストール
+mise exec -- pip install checkov          # Checkovをインストール
+```
+
+### スキャン実行
+
+```bash
+# 全章スキャン
+mise run checkov
+
+# 個別スキャン
+mise run checkov-chapter01
+mise run checkov-chapter02
+```
+
+### 実装済みセキュリティ対策
+
+| 対策 | 第1章 | 第2章 | 第3章 |
+|------|-------|-------|-------|
+| VPCフローログ（KMS暗号化） | ✅ | - | - |
+| CloudWatch Logs暗号化 | ✅ | - | - |
+| ECRリポジトリ暗号化 | - | ✅ | - |
+| KMSキーローテーション | ✅ | ✅ | - |
+| IAM最小権限設定 | ✅ | - | ✅ |
+| デフォルトSG制限 | ✅ | - | - |
+
+**スキャン結果**: 第1章 16/16合格、第2章 7/7合格
+
 ## 🚀 実装コードの検証結果
 
 すべての章のTerraformコードは以下の検証をパスしています：

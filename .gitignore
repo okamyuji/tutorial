@@ -176,6 +176,9 @@ terraform-docs.yml
 .tfsec/
 tfsec-results.json
 checkov-results.json
+.checkov/
+checkov_report.json
+checkov_report.xml
 
 # CI/CD関連
 .github/workflows/*.log

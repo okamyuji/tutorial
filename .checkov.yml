@@ -1,0 +1,20 @@
+# Checkov configuration for Terraform Tutorial
+# https://www.checkov.io/2.Basics/Suppressing%20and%20Skipping%20Policies.html
+
+# チュートリアルの性質上、以下のチェックをスキップ
+skip-check:
+  # パブリックサブネットは学習目的で必要
+  - CKV_AWS_130 # Ensure VPC subnets do not assign public IP by default
+
+  # ECRイメージタグは学習・開発環境でMUTABLEが必要
+  - CKV_AWS_51 # Ensure ECR Image Tags are immutable
+
+  # 学習環境では簡略化のため以下をスキップ
+  - CKV_AWS_260 # HTTP on port 80 (学習目的でHTTPを使用)
+  - CKV_AWS_2 # ALB HTTPS protocol (学習目的でHTTPを使用)
+  - CKV_AWS_103 # TLS 1.2 (学習目的でHTTPを使用)
+  - CKV_AWS_378 # HTTP protocol (学習目的でHTTPを使用)
+  - CKV2_AWS_20 # HTTP to HTTPS redirect (学習目的でHTTPを使用)
+  - CKV2_AWS_28 # WAF protection (コスト削減のため本番環境で実装)
+  - CKV_AWS_150 # ALB deletion protection (学習環境で削除を容易にするため)
+  - CKV_AWS_336 # Read-only root filesystem (学習目的で簡略化)
